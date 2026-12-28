@@ -3,7 +3,7 @@
 
 \paragraph{Evaluation scope}\noindent
 
-Although our approach can be applied to the entire source code, we evaluate it on a subset of 14,578 methods identified as responsible for business logic. This choice provides a more meaningful assessment of the approach by focusing on the methods that developers would reasonably consider when searching for a business rule implementation. The complete codebase also contains various technical components, such as test code, constructors, accessors, persistence-related methods, and infrastructure or utility code, that are not expected to implement business rules. Including these methods in the initial search space would artificially lower the Recovery Effort Index (REI), as many could be excluded without analyzing the rule description. Restricting the evaluation to business-logic methods therefore provides a more informative measure of the approach's ability to narrow down potential implementations.
+Although our approach can be applied to the entire source code, we evaluate it on a subset of 8,887 methods identified as responsible for business logic. This choice provides a more meaningful assessment of the approach by focusing on the methods that developers would reasonably consider when searching for a business rule implementation. The complete codebase also contains various technical components, such as test code, constructors, accessors, persistence-related methods, and infrastructure or utility code, that are not expected to implement business rules. Including these methods in the initial search space would artificially lower the Recovery Effort Index (REI), as many could be excluded without analyzing the rule description. Restricting the evaluation to business-logic methods therefore provides a more informative measure of the approach's ability to narrow down potential implementations.
 
 \paragraph{Diversity of business rules}\noindent
 
@@ -16,3 +16,7 @@ The approach successfully retains the reference method in 94 of the 100 evaluate
 \paragraph{Documentation and source-code alignment}\noindent
 
 The effectiveness of the approach also depends on the correspondence between the available documentation and the organization of the source code (R.4). This issue arises in two of the six unsuccessful cases. In these cases, the titles of documentation files or sections do not directly match the names of the classes containing the relevant implementations. As a result, contextual information may be insufficient to identify the appropriate classes, potentially excluding relevant methods from the candidate set.
+
+\paragraph{Role of documentation in the filtering process}\noindent
+
+Although our approach relies on both source code and documentation, most of the filtering is based on source-code analysis. Documentation is mainly used in R.4 to refine the candidate methods obtained in R.3. Since R.3 already produces a list of candidate methods, the approach remains applicable without R.4. However, omitting this step results in a larger candidate set, as the filtering based on documentation structure is no longer applied. Thus, R.4 is not essential for the approach to produce results but further reduces the search space, playing a complementary refinement role.

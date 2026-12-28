@@ -5,7 +5,7 @@ To evaluate the effectiveness of our approach in retaining relevant implementati
 
 The first metric, \textbf{Success Rate}, measures the proportion of business rules for which the reference method is retained among the candidate methods produced by our approach. It shows how often the approach successfully retains the expected implementation of a rule. A higher Success Rate means that fewer business rules are missed during the localization process.
 
-The second metric, \textbf{Recovery Effort Index (REI)}, is inspired by the metric introduced by Antoniol et al.~\cite{Anto02b} to estimate the effort required to recover traceability links between source code and documentation. In their work, REI is defined as the ratio of retrieved documents to the total number of available documents. Following the same principle, we adapt this metric to our context by calculating the proportion of methods retained as candidates relative to the initial set of \textbf{14,578 methods}. It is calculated as follows:
+The second metric, \textbf{Recovery Effort Index (REI)}, is inspired by the metric introduced by Antoniol et al.~\cite{Anto02b} to estimate the effort required to recover traceability links between source code and documentation. In their work, REI is defined as the ratio of retrieved documents to the total number of available documents. Following the same principle, we adapt this metric to our context by calculating the proportion of methods retained as candidates relative to the initial set of \textbf{8,887 methods}. It is calculated as follows:
 
 \[
 \textbf{REI} = \frac{\text{Number of retained methods}}{\text{Total number of initial methods}} \times 100
@@ -21,7 +21,7 @@ The ground-truth implementation method was successfully retained for \textbf{94 
 
 \subsection{Recovery Effort Index}
 
-We further analyzed the \textbf{94 cases} in which the reference method was successfully retained after applying the approach. We evaluated the Recovery Effort Index (REI), which measures the proportion of candidate methods relative to the initial set of \textbf{14,578 business-logic methods}. Table~\ref{tab:rei_results} summarizes the results.
+We further analyzed the \textbf{94 cases} in which the reference method was successfully retained after applying the approach. We evaluated the Recovery Effort Index (REI), which measures the proportion of candidate methods relative to the initial set of \textbf{8,887 business-logic methods}. Table~\ref{tab:rei_results} summarizes the results.
 
 \begin{table}[htbp]
 \centering
@@ -32,15 +32,15 @@ We further analyzed the \textbf{94 cases} in which the reference method was succ
 \textbf{Metric} & \textbf{Value} \\
 \hline
 Successfully retained cases & 94 \\
-Initial business-logic methods & 14,578 \\
-Minimum candidate methods & 2 \\
-Median candidate methods & 18.5 \\
-Maximum candidate methods & 179 \\
-Maximum REI & 1.23\% \\
+Initial business-logic methods & 8,887 \\
+Minimum candidate methods & 1 \\
+Median candidate methods & 17 \\
+Maximum candidate methods & 60 \\
+Maximum REI & 0.67\% \\
 \hline
 \end{tabular}
 \end{table}
 
-Across the \textbf{94 cases}, the number of candidate methods ranged from \textbf{2} to \textbf{179}, with a median of \textbf{18.5}. The REI was at most 1.23\% across the 94 cases, indicating that only a small fraction of the initial business-logic methods was retained for each rule. This reduction in candidate-set size limits the scope of the investigation to methods that are potentially related to the rule description, rather than requiring consideration of the entire business-logic subset.
+Across the \textbf{94 cases}, the number of candidate methods ranged from \textbf{1} to \textbf{60}, with a median of \textbf{17}. The REI was at most \textbf{0.67\%} across the 94 cases, indicating that only a small fraction of the initial business-logic methods was retained for each rule. This reduction in candidate-set size limits the scope of the investigation to methods that are potentially related to the rule description, rather than requiring consideration of the entire business-logic subset.
 
 Overall, these results demonstrate the ability of the approach to narrow down potential implementations, thereby reducing the effort required to investigate candidate methods while preserving the reference method.
