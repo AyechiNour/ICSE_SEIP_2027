@@ -1,18 +1,21 @@
 \section{Proposed Approach}
 \label{sec:approach}
 
-Given the challenges of locating business rules in large and complex software systems, we propose an automated approach to support developers in this task. The following sections present our approach and describe its main steps.
+Given the challenges of locating business rules in large and complex software systems, we propose an automated approach to support developers in this task. 
+The following sections present our approach and describe its main steps.
 
 \subsection{Overview of the Approach}
 
-\begin{figure*}[t]
+\begin{figure*}[htbp]
     \centering
     \includegraphics[width=\textwidth]{Schéma.png}
     \caption{Overview of the proposed approach}
     \label{fig:approach}
 \end{figure*}
 
-The approach relies on linking the \textit{business terms} used in rule descriptions to \textit{business entities} in the source code. In this work, business entities comprise business classes and their attributes. Following~\cite{Wang08b,Snee21a,Ayac26a}, we establish these links and use them to identify methods that manipulate the relevant entities.
+Following~\cite{Wang08b,Snee21a,Ayac26a} (Section~\ref{sec:businessVar}), we want to link the \textit{business terms} used in rule descriptions to \textit{business entities} in the source code.
+The approach tries to establish these links and use them to identify methods that manipulate the relevant entities.
+For business entities we chose to consider business classes and their attributes.
 
 Figure~\ref{fig:approach} illustrates our automated approach. It comprises two preliminary steps, performed once for the entire codebase to identify business entities and the methods that manipulate them, and four rule-specific steps, applied to each business rule to map its vocabulary to relevant entities, select candidate methods, and refine the results using documentation.
 
