@@ -13,33 +13,35 @@ The following sections present our approach and describe its main steps.
     \label{fig:approach}
 \end{figure*}
 
-Following~\cite{Wang08b,Snee21a,Ayac26a} (Section~\ref{sec:businessVar}), we want to link the \textit{business terms} used in rule descriptions to \textit{business entities} in the source code.
-The approach tries to establish these links and use them to identify methods that manipulate the relevant entities.
+Following the hints from past research~\cite{Wang08b,Snee21a,Ayac26a} (see Section~\ref{sec:businessVar}), we want to link the \textit{business terms} used in rule descriptions to \textit{business entities} in the source code.
+Our approach tries to establish these links and use them to identify methods that manipulate the relevant entities of a business rule.
 For business entities we chose to consider business classes and their attributes.
 
-Figure~\ref{fig:approach} illustrates our automated approach. It comprises two preliminary steps, performed once for the entire codebase to identify business entities and the methods that manipulate them, and four rule-specific steps, applied to each business rule to map its vocabulary to relevant entities, select candidate methods, and refine the results using documentation.
+Figure~\ref{fig:approach} illustrates our automated approach. It comprises two preliminary steps, performed once for the entire codebase, and four rule-specific steps, applied to each business rule.
 
-\begin{itemize}
-    \item \textbf{Preliminary Steps}
-\end{itemize}
+\begin{description}[leftmargin=1em]
+\item[Preliminary Steps] identify business entities and the methods that manipulate them.
+  \begin{description}
+  \item[P.1 --] Identify business entities in the source code.
+  \item[P.2 --] Identify the methods manipulating each business entity.
+  \end{description}
 
-\textbf{P.1 — } Identify business entities in the source code.
+\item[Rule-Specific Steps] map the business rule vocabulary to relevant entities, select candidate methods manipulating these entities, and refine the results using business rule description.
+  \begin{description}
+  \item[R.1 --] Extract business vocabulary from the business rule description.
+  \item[R.2 --] Map business rule vocabulary to the entities from P.1.
+  \item[R.3 --] Select the methods identified in P.2 manipulating the entities mapped in R.2.
+  \item[R.4 --] Refine the candidate method list using information from the documentation.
+  \end{description}
+\end{description}
 
-\textbf{P.2 — } Identify the methods that manipulate each business entity.
-
-\begin{itemize}
-    \item \textbf{Rule-Specific Steps}
-\end{itemize}
-   
-\textbf{R.1 — } Extract business vocabulary from the business rule description.
-
-\textbf{R.2 — } Map business vocabulary to the entities identified in P.1.
-
-\textbf{R.3 — } Select the methods identified in P.2 that manipulate the entities mapped in R.2.
-
-\textbf{R.4 — } Refine the candidate methods using information extracted from the documentation.
-      
-R.2, R.3, and R.4 form the core of the candidate selection process. The mapping in R.2 can be ambiguous because multiple entities may have identical or similar names while representing the same or related business concepts. Since a business term may correspond to several entities, R.2 retains all relevant matches rather than selecting a single entity. Accordingly, R.3 applies an OR condition: a method is retained if it manipulates at least one of the mapped entities. This strategy favors coverage by reducing the risk of excluding relevant implementations due to ambiguous mappings, although it may increase the number of candidate methods. R.4 addresses this potential increase by refining the candidate set using information extracted from the documentation, removing methods that are less likely to implement the business rule. Overall, these three rules aim to balance coverage and search-space reduction, providing developers with a manageable set of candidate methods for further investigation rather than attempting to identify a single implementation point.
+Steps, R.2, R.3, and R.4 form the core of the candidate selection process.
+The mapping in R.2 can be ambiguous because multiple entities may have identical or similar names while representing the same or related business concepts.
+Since a business term may correspond to several entities, R.2 retains all relevant matches rather than selecting a single entity. 
+Accordingly, R.3 retaines any method manipulating at least one of the mapped entities.
+This strategy favors coverage by reducing the risk of excluding relevant implementations due to ambiguous mappings, although it may increase the number of candidate methods. 
+R.4 addresses this potential increase by refining the candidate set using information extracted from the documentation, removing methods that are less likely to implement the business rule. 
+Overall, these three steps aim to balance coverage and search-space reduction, providing developers with a manageable set of candidate methods for further investigation rather than attempting to identify a single implementation point.
 
 \subsection{Detailed Steps}
 
@@ -49,7 +51,7 @@ The remainder of this section describes each step in detail and explains how it 
 
 \textbf{P.1 — Identify business entities in the source code}
 
-As discussed in Section~\ref{sec:businessVar}, business variables provide useful information for locating business concepts. However, identifying them across a large industrial system would require examining a substantial number of program elements. We therefore use classes as a starting point, as they provide a higher-level representation of the concepts implemented in an object-oriented application, while variables offer more fine-grained information about these concepts. This choice is consistent with object-oriented analysis, where domain classes represent concepts of the application domain. Song et al. \cite{Song2004} describe how such classes can be identified from noun phrases in requirement specifications, which often denote domain concepts. Accordingly, we use business classes as the starting point for identifying business entities.
+As discussed in Section~\ref{sec:businessVar}, business variables provide useful information for locating business concepts. However, identifying them across a large industrial system would require examining a substantial number of program elements. We therefore use classes as a starting point, as they provide a higher-level representation of the concepts implemented in an object-oriented application, while variables offer more fine-grained information about these concepts. This choice is consistent with object-oriented analysis, where domain classes should represent concepts of the application domain. Song et al.~\cite{Song2004} describe how such classes can be identified from noun phrases in requirement specifications, which often denote domain concepts. Accordingly, we use business classes as the starting point for identifying business entities.
 
 To identify these classes automatically, we rely on information available from both the source code and the underlying database. We consider classes belonging to the Object-Relational Mapping (ORM) layer that expose or manipulate data persisted in the database as business classes. These classes provide access to persistent data and represent the main business concepts implemented in the application. This criterion allows us to identify the relevant classes without manually examining a large number of program elements.
 
@@ -61,9 +63,10 @@ At the end of this step, we obtain a set of business entities comprising the ide
 
 \textbf{P.2 — Identify the methods that manipulate each business entity}
 
-In this step, we consider two types of business entities: classes and attributes. For each business class, we collect the methods that reference the class, as these methods may implement operations involving the corresponding business entity. For each business attribute, we identify the methods that invoke its accessors, namely its getter and setter methods.
+In this step, we consider the business entities from P.1. For each business class, we collect the methods that reference the class, as these methods may implement operations involving the corresponding business entity. For each business attribute, we identify the methods that invoke its accessors, namely its getter and setter methods.
 
-At the end of this step, we obtain a collection that associates each business entity with a list of methods.
+At the end of this step, we obtain a mapping between business entities and the methods that manipulate them.
+This mapping is computed once for the entire system.
 
 \subsubsection{Rule-Specific Steps}\noindent
 
