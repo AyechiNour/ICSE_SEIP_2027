@@ -33,10 +33,10 @@
 {
 	\newcommand{\nb}[3]{
 		{\colorbox{#2}{\bfseries\sffamily\scriptsize\textcolor{white}{#1}}}
-		{\textcolor{#2}{\sf\small$\blacktriangleright$\textit{#3}$\blacktriangleleft$}}}
+		{\textcolor{#2}{\sf\small$\rhd$\textit{#3}$\lhd$}}}
 	 \newcommand{\version}{\emph{\scriptsize$-$Id$-$}}
 	\newcommand{\bnote}[2]{\fbox{\color{blue}\bfseries\sffamily\scriptsize#1}
-    	{\color{blue}\sf\small$\blacktriangleright$\textit{#2}$\blacktriangleleft$}}
+    	{\color{blue}\sf\small$\rhd$\textit{#2}$\lhd$}}
 	\newcommand{\old}[1]{{\color{gray}\sout{#1}}} % old to be removed
 	\newcommand{\del}[1]{\old{#1}} % please remove
 	\newcommand{\ins}[1]{{\textcolor{blue}{\uline{#1}}}} % please insert	
@@ -72,7 +72,7 @@
 
 
 %---% add your own macros 
-\newcommand{\na}[1]{\nb{Nicolas}{red}{#1}}
+\newcommand{\na}[1]{\nb{Nicolas}{brown}{#1}}
 \newcommand{\bv}[1]{\nb{Benoit}{blue}{#1}}
 \newcommand{\cf}[1]{\nb{Christopher}{orange}{#1}}
 \newcommand{\aet}[1]{\nb{Anne}{violet}{#1}}
